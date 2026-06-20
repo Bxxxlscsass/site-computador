@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoLógica - Tudo sobre tecnologia</title>
+
+    <style>
+        /*
+        ****** LIMPAR FORMATAÇÕES ******
+        */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /*
+        ****** FORMATAÇÕES GENÉRICAS (TEMA ESCURO INDUSTRIAL COM LARANJA) ******
+        */
+        body{
+            font-size: 16px;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: #1e1e24; 
+            color: #e0e0e6; 
+        }
+
+        h1{
+            color: #ffffff;
+            font-size: 40px;
+            letter-spacing: 1px;
+        }
+
+        h2{
+            color: #ffffff; 
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        h3{
+            color: #ffffff;
+            background: #2a2a35; 
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-left: 3px solid #ff6600; 
+        }
+
+        /*
+        ****** HEADER ******
+        */
+        #header{
+            background-color: #121214; 
+            padding: 20px;
+            text-align: center;
+            border-top: 4px solid #ff6600;
+            border-bottom: 2px solid #3a3a45;
+        }
+
+        #logo, #menu{
+            padding: 10px;
+        }
+
+        #header a:link, #header a:visited{
+            color: #aaaaaa;
+            padding: 8px 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #header a:hover{
+            color: #ff6600; 
+            background: #2a2a35;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .white{
+            color: #ff6600; 
+        }
+
+        /*
+        ****** GRID LAYOUT (TRÊS COLUNAS LADO A LADO) ******
+        */
+        #content {
+            max-width: 1200px; 
+            margin: 0 auto;
+            padding: 25px 15px;
+            display: grid;
+            grid-template-columns: 250px 1fr 250px;
+            gap: 20px; 
+        }
+
+        #left-panel {
+            grid-column: 1;
+        }
+
+        #posts {
+            grid-column: 2;
+        }
+
+        #right-panel {
+            grid-column: 3;
+        }
+
+        /* Estilização dos blocos das colunas laterais */
+        .sidebar-box {
+            background: #25252d;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #33333d;
+            border-top: 3px solid #ff6600;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .sidebar-box a {
+            display: inline-block;
+            padding: 6px 0;
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+
+        .sidebar-box a:hover {
+            color: #ff6600; 
+        }
+
+        .post-shortcut {
+            font-size: 13px;
+            padding: 10px 5px;
+            border-bottom: 1px solid #33333d;
+        }
+
+        .post-shortcut p {
+            margin-bottom: 5px;
+            color: #b0b0b8;
+            line-height: 1.4;
+        }
+
+        /* Estilização do fluxo central de postagens */
+        .post {
+            padding: 25px;
+            margin-bottom: 20px;
+            background: #25252d; 
+            text-align: justify;
+            border: 1px solid #33333d;
+            border-top: 3px solid #ff6600; 
+            border-radius: 0 0 4px 4px;
+        }
+
+        .data-post {
+            font-size: 11px;
+            color: #888895;
+            border-bottom: 1px solid #cc5200;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .post p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #cccccc;
+        }
+
+        /*
+        ****** TERMINAL DE JAVASCRIPT ******
+        */
+        .terminal-panel {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0d0d11;
+            padding: 10px;
+            border: 1px solid #22222b;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #00ff00; 
+        }
+
+        .metric {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #22222b;
+            padding-bottom: 4px;
+        }
+
+        .metric span.label {
+            color: #888895;
+        }
+
+        .metric span.value {
+            font-weight: bold;
+        }
+
+        .terminal-log {
+            margin-top: 10px;
+            height: 60px;
+            overflow-y: hidden;
+            font-size: 11px;
+            color: #ffaa00; 
+            line-height: 1.3;
+        }
+
+        /* ESTILO DO BOTÃO DE PAUSAR O TERMINAL */
+        .btn-terminal {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 8px;
+            background-color: #2a2a35;
+            color: #ff6600;
+            border: 1px solid #ff6600;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-terminal:hover {
+            background-color: #ff6600;
+            color: #121214;
+        }
+
+        /*
+        ****** FORMATAÇÃO LINKS ******
+        */
+        a{
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a:link, a:visited{
+            color: #ff6600; 
+            font-weight: bold;
+        }
+
+        a:hover{
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        /*
+        ****** FOOTER ******
+        */
+        #footer{
+            grid-column: 1 / span 3;
+            text-align: center;
+            padding: 20px;
+            background: #121214;
+            color: #666675;
+            margin-top: 20px;
+            border-top: 2px solid #ff6600; 
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header">
+        <div id="logo">
+            <h1>Tecno<span class="white">Lógica</span></h1>
+        </div>
+    
+        <div id="menu">
+            <a href="index.html">Home</a>
+            <a href="hardware.html">Hardware</a>
+            <a href="tecnologia.html">Tecnologia</a>
+        </div>
+    </div>
+
+    <div id="content">
+
+        <!-- COLUNA 1: LADO ESQUERDO (Painel de Automação) -->
+        <div id="left-panel">
+            <div class="sidebar-box">
+                <h3>Sys-Monitor v1.0.4</h3>
+                <div class="terminal-panel">
+                    <div class="metric">
+                        <span class="label">CPU USAGE:</span>
+                        <span class="value" id="cpu-val" style="color: #00ff00;">24%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">RAM USAGE:</span>
+                        <span class="value" id="ram-val">4.2GB</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">SYS STATUS:</span>
+                        <span class="value" id="status-val" style="color: #00ff00; font-weight: bold;">ONLINE</span>
+                    </div>
+                    
+                    <div class="terminal-log" id="terminal-console">
+                        [SYS] Inicializando monitor...<br>
+                        [SYS] Conectado ao cluster_01...
+                    </div>
+                </div>
+                <!-- NOVO INTERATIVO: Botão de controle de fluxo de dados -->
+                <button class="btn-terminal" id="btn-toggle" onclick="alternarMonitor()">Pausar Terminal</button>
+            </div>
+        </div>
+
+        <!-- COLUNA 2: CENTRO (Abertura de Postagens Principais Completas) -->
+        <div id="posts">
+            <div class="post">
+                <h2>A Computação: Do Código à Infraestrutura</h2>
+                <span class="data-post">postado 16 junho 2026</span>
+                <p>
+                    A computação moderna vai muito além de apenas programar. Ela exige o equilíbrio perfeito entre a escrita de códigos eficientes, o rigor dos símbolos matemáticos e a experiência real das pessoas. Entender esse ecossistema integrado é a chave fundamental para criar soluções robustas que resolvem problemas reais do nosso mundo atual.
+                </p>
+            </div>
+
+            <div class="post">
+                <h2>Infraestrutura de TI e Sistemas em Camadas</h2>
+                <span class="data-post">postado 16 junho 2026</span>
+                <p>
+                    Garantir a operação segura e eficiente de redes, servidores e hardware é o pilar de sustentação de qualquer empresa. Ao distribuir sistemas computacionais complexos em camadas estruturadas, o analista de TI garante escalabilidade, estabilidade total e uma manutenção preventiva ágil a longo prazo.
+                </p>
+            </div>
+        </div>
+
+        <!-- COLUNA 3: LADO DIREITO (Categorias e Atalhos) -->
+        <div id="right-panel">
+            <div class="sidebar-box">
+                <h3>Postagens recentes</h3>
+                <div class="post-shortcut">
+                    <p>O equilíbrio essencial entre o código e a experiência humana.</p>
+                </div>
+                <div class="post-shortcut" style="border-bottom: none;">
+                    <p>Como a automação transforma a infraestrutura empresarial.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer">
+            Todos os direitos reservados - Allan Felipe
+        </div>
+
+    </div>
+
+    <!-- LOGICA JAVASCRIPT DE AUTOMAÇÃO E MONITORAMENTO -->
+    <script>
+
+            //Variavel de controle de estado(flag de infraestrutura)
+            let monitorAtivo = true;
+
+            function obterNumeroAleatorio(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function atualizarMonitor() {
+            //se o monitor não estiver ativo, aborta a execução das atualizações
+            if (!monitorAtivo) return;
+
+            const cpu = obterNumeroAleatorio(15, 85);
+            const cpuElemento = document.getElementById('cpu-val');
+            cpuElemento.textContent = cpu + "%";
+
+            if (cpu > 75) {
+                cpuElemento.style.color = "#ff3333";
+            } else {
+                cpuElemento.style.color = "#00ff00";
+            }
+
+            const ram = (obterNumeroAleatorio(38, 71) / 10).toFixed(1);
+            document.getElementById('ram-val').textContent = ram + "GB";
+
+            const consoleElemento = document.getElementById('terminal-console');
+            const eventos = [
+                "[API] Requisição processada com sucesso",
+                "[CRON] Backup automatizado concluido",
+                "[NET] Pacotes de infraestrutura sincronizados",
+                "[AUTH] Token de suporte valido",
+                "[SYS] Limpeza de cache efetuada",
+                "[DB] Queries otimizadas executadas",
+            ];
+
+            const logAleatorio = eventos[obterNumeroAleatorio(0, eventos.length - 1)];
+            consoleElemento.innerHTML += "" + logAleatorio;
+
+            const linhas = consoleElemento.innerHTML.split("");
+            if (linhas.length > 4) {
+                consoleElemento.innerHTML = linhas.slice(linhas.length - 3).join("<br>");
+            }
+        }
+        //função interativa acionada pelo evento click botão de controle de terminal
+        function alternarMonitor() {
+            const btn = document.getElementById('btn-toggle');
+            const statusBox = document.getElementById('status-val');
+
+            if(monitorAtivo) {
+                //estado:pausando o sistema
+                monitorAtivo = false;
+                btn.textContent = "Iniciar Terminal";
+                statusBox.textContent = "PAUSED";
+                statusBox.style.color = "#ffaa00"; //amarelo industrial de atenção
+            } else {
+                //estado:retomando o sistema
+                monitorAtivo = true;
+                btn.textContent = "Pausar Terminal";
+                statusBox.textContent = "ONLINE";
+                statusBox.style.color = "#00ff00"; //verde operacional estável
+            }
+        }
+        //executa continuamente a cada 2 segundos a função de atualizaçãp do monitor, simulando um fluxo em tempo real
+        setInterval(atualizarMonitor, 2000);
+</script>
